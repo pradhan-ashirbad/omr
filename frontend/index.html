@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMR Sheet Generator & Grader - Optimized</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>OMR Sheet Generator & Automatic Grader</h1>
+            <p class="subtitle">High-performance optical mark recognition system</p>
+        </header>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="generate">Generate OMR Sheet</button>
+            <button class="tab-btn" data-tab="grade">Grade Answer Sheet</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Generate OMR Sheet Tab -->
+            <div id="generate-tab" class="tab-pane active">
+                <div class="form-section">
+                    <h2>Sheet Configuration</h2>
+
+                    <div class="form-group">
+                        <label for="numQuestions">Number of Questions:</label>
+                        <input type="number" id="numQuestions" min="1" max="200" value="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="optionsPerQuestion">Options per Question:</label>
+                        <select id="optionsPerQuestion">
+                            <option value="3">3 (A, B, C)</option>
+                            <option value="4" selected>4 (A, B, C, D)</option>
+                            <option value="5">5 (A, B, C, D, E)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sheetTitle">Sheet Title:</label>
+                        <input type="text" id="sheetTitle" value="OMR Answer Sheet" placeholder="Enter title">
+                    </div>
+
+                    <button id="generateBtn" class="btn btn-primary">Generate Sheet</button>
+                    <button id="downloadPdfBtn" class="btn btn-secondary hidden">Download PDF</button>
+                </div>
+
+                <!-- Preview Section -->
+                <div id="omrPreview" class="omr-preview hidden"></div>
+            </div>
+
+            <!-- Grade Answer Sheet Tab -->
+            <div id="grade-tab" class="tab-pane">
+                <div class="form-section">
+                    <h2>Upload Answer Sheet</h2>
+
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        <p class="upload-text">Drag & Drop answer sheet here</p>
+                        <p class="upload-subtext">or click to browse</p>
+                        <input type="file" id="answerSheetUpload" accept="image/*" hidden>
+                    </div>
+
+                    <div id="imagePreview" class="image-preview hidden"></div>
+
+                    <div class="form-group">
+                        <label for="answerKey">Answer Key (comma-separated):</label>
+                        <textarea id="answerKey" rows="4" placeholder="Example: A,B,C,D,A,B,C,D..."></textarea>
+                        <small>Enter correct answers separated by commas</small>
+                    </div>
+
+                    <button id="gradeBtn" class="btn btn-primary" disabled>Grade Answer Sheet</button>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="results-section hidden">
+                    <h2>Grading Results</h2>
+                    <div class="score-card">
+                        <div class="score-item">
+                            <span class="score-label">Score:</span>
+                            <span class="score-value" id="scoreValue">0/0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Percentage:</span>
+                            <span class="score-value" id="percentageValue">0%</span>
+                        </div>
+                        <div class="score-item correct">
+                            <span class="score-label">Correct:</span>
+                            <span class="score-value" id="correctValue">0</span>
+                        </div>
+                        <div class="score-item incorrect">
+                            <span class="score-label">Incorrect:</span>
+                            <span class="score-value" id="incorrectValue">0</span>
+                        </div>
+                        <div class="score-item unanswered">
+                            <span class="score-label">Unanswered:</span>
+                            <span class="score-value" id="unansweredValue">0</span>
+                        </div>
+                    </div>
+
+                    <div id="detailedResults" class="detailed-results"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 OMR Sheet System - Optimized for Performance</p>
+            <p><small>Server Status: <span id="serverStatus" class="status-indicator">Checking...</span></small></p>
+        </footer>
+    </div>
+
+    <!-- Include external libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Main script -->
+    <script src="script.js"></script>
+</body>
+</html>
