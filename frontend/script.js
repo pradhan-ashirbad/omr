@@ -5,7 +5,10 @@
 
 // Configuration
 const CONFIG = {
-    API_BASE_URL: window.location.origin,
+    // API_BASE_URL can be overridden by setting window.API_BASE_URL in index.html
+    // For split deployment: Set to your Railway/Render backend URL
+    // For local/same-origin: Uses window.location.origin
+    API_BASE_URL: window.API_BASE_URL || window.location.origin,
     MAX_FILE_SIZE: 16 * 1024 * 1024, // 16MB
     TOAST_DURATION: 3000,
     HEALTH_CHECK_INTERVAL: 30000 // 30 seconds
