@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMR Sheet Generator & Grader</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 OMR Sheet Generator & Automatic Grader</h1>
+            <p>Create custom OMR sheets and grade them automatically</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('generate')">Generate OMR Sheet</button>
+            <button class="tab-button" onclick="openTab('grade')">Grade OMR Sheet</button>
+        </div>
+
+        <!-- Generate Tab -->
+        <div id="generate" class="tab-content active">
+            <div class="form-section">
+                <h2>Customize Your OMR Sheet</h2>
+
+                <div class="form-group">
+                    <label for="institutionName">Institution Name:</label>
+                    <input type="text" id="institutionName" placeholder="Enter institution name" value="ABC University">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numQuestions">Number of Questions:</label>
+                        <input type="number" id="numQuestions" min="10" max="100" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="numOptions">Options per Question:</label>
+                        <select id="numOptions">
+                            <option value="4" selected>4 (A, B, C, D)</option>
+                            <option value="5">5 (A, B, C, D, E)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Instructions (one per line):</label>
+                    <textarea id="instructions" rows="4" placeholder="Enter instructions">There is no negative marking
+Fill the bubbles completely
+Use only black or blue pen
+Do not make stray marks on the sheet</textarea>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="generateOMRSheet()">Preview OMR Sheet</button>
+                    <button class="btn btn-success" onclick="downloadPDF()">Download as PDF</button>
+                    <button class="btn btn-secondary" onclick="generateAnswerKey()">Generate Answer Key</button>
+                </div>
+            </div>
+
+            <!-- OMR Sheet Preview -->
+            <div id="omrPreview" class="omr-preview" style="display: none;">
+                <h3>Preview</h3>
+                <div id="omrSheet" class="omr-sheet">
+                    <!-- OMR Sheet will be generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Grade Tab -->
+        <div id="grade" class="tab-content">
+            <div class="form-section">
+                <h2>Upload Filled OMR Sheet</h2>
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <p>Click to upload or drag & drop</p>
+                    <p class="upload-hint">Supported: JPG, PNG (Max 10MB)</p>
+                    <input type="file" id="omrImage" accept="image/*" onchange="handleFileUpload(event)">
+                </div>
+
+                <div id="imagePreviewSection" style="display: none;">
+                    <h3>Uploaded Image</h3>
+                    <img id="imagePreview" alt="Uploaded OMR Sheet">
+                    <button class="btn btn-primary" onclick="processOMR()">Process & Grade</button>
+                </div>
+
+                <div id="answerKeySection" class="form-group" style="display: none;">
+                    <h3>Enter Answer Key</h3>
+                    <p class="hint">Enter correct answers (e.g., ABCDABCD...)</p>
+                    <input type="text" id="answerKeyInput" placeholder="Enter answer key">
+                    <button class="btn btn-success" onclick="gradeOMR()">Grade Now</button>
+                </div>
+
+                <div id="resultsSection" style="display: none;">
+                    <h3>Results & Performance Analysis</h3>
+                    <div class="results-card">
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <span id="scorePercentage">0%</span>
+                            </div>
+                            <p class="score-details">
+                                <span id="correctAnswers">0</span> Correct |
+                                <span id="incorrectAnswers">0</span> Incorrect |
+                                <span id="unanswered">0</span> Unanswered
+                            </p>
+                        </div>
+
+                        <div class="performance-chart">
+                            <h4>Detailed Analysis</h4>
+                            <div class="chart-bars">
+                                <div class="bar-group">
+                                    <div class="bar correct-bar" id="correctBar"></div>
+                                    <span>Correct</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar incorrect-bar" id="incorrectBar"></div>
+                                    <span>Incorrect</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar unanswered-bar" id="unansweredBar"></div>
+                                    <span>Unanswered</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="answer-review" id="answerReview">
+                            <!-- Detailed answer review will be shown here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Key Modal -->
+        <div id="answerKeyModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeAnswerKeyModal()">&times;</span>
+                <h3>Answer Key</h3>
+                <div id="answerKeyDisplay"></div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="copyAnswerKey()">Copy to Clipboard</button>
+                    <button class="btn btn-secondary" onclick="downloadAnswerKey()">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
